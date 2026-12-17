@@ -45,7 +45,7 @@ class SingleJunctionEnv(gym.Env):
         # -----------------------
         # [qN, qE, qS, qW, active_phase, phase_time]
         high = np.array(
-            [self.max_queue] * 4 + [1, 120],
+            [self.max_queue] * 4 + [1, 1000],
             dtype=np.float32,
         )
         self.observation_space = spaces.Box(
@@ -73,6 +73,7 @@ class SingleJunctionEnv(gym.Env):
     # Ortamı sıfırlama (episode başlangıcı)
     # -------------------------------------------------
     def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
         # seed verilirse RNG güncellenir
         if seed is not None:
             self.rng = np.random.default_rng(seed)
